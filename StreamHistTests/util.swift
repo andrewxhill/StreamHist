@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import XCTest
 import SwiftyJSON
 
 public class Uniform {
@@ -173,22 +172,3 @@ func nextGaussian() -> Double {
   }
 }
 
-func getTestPointsJSONInput(forTest test: XCTestCase, filename: String) -> JSON {
-  let testBundle = Bundle(for: type(of: test))
-  if let path = testBundle.path(forResource: filename, ofType: "json") {
-    do {
-      let data = try Data(contentsOf: URL(fileURLWithPath: path), options: .alwaysMapped)
-      let result = JSON(data: data)
-      if result != JSON.null {
-        return result
-      } else {
-        print("Could not get json from file, make sure that file contains valid json.")
-      }
-    } catch let error {
-      print(error.localizedDescription)
-    }
-  } else {
-    print("Invalid filename/path.")
-  }
-  return JSON.null
-}
