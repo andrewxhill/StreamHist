@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SchemeUserState</key>
+	<dict>
+		<key>Pods-StreamHist.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>Pods-StreamHistTests.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>Realm.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>RealmSwift.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>SwiftyJSON.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>048ECD8FE1BB202B24FB8B23E02CA635</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>1DBAF530B9A51E691BBE2344C96793B6</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>1E84372C93AC567B2E1D4D9CD84EB44C</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>6C7A622AA866E529F7CECE769D6A2943</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>9456B8C8FC64A2ECEE380C6673D9B6F4</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+	</dict>
+</dict>
+</plist>
