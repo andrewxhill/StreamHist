@@ -44,6 +44,7 @@
 		A2225BC81E29354100E74E37 /* util.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = util.swift; sourceTree = "<group>"; };
 		A2225BCA1E29356700E74E37 /* Cluster.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Cluster.swift; sourceTree = "<group>"; };
 		A2225BCC1E2935CA00E74E37 /* util.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = util.swift; sourceTree = "<group>"; };
+		A2225C1A1E29425300E74E37 /* StreamHist.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = StreamHist.podspec; sourceTree = "<group>"; };
 		AA49F3A7314C0C477EC6F6F4 /* Pods-StreamHist.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StreamHist.debug.xcconfig"; path = "Pods/Target Support Files/Pods-StreamHist/Pods-StreamHist.debug.xcconfig"; sourceTree = "<group>"; };
 		D2101E943D279B77C0002058 /* Pods-StreamHistTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StreamHistTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-StreamHistTests/Pods-StreamHistTests.debug.xcconfig"; sourceTree = "<group>"; };
 		E22A5FF82D68DC53E2BD8106 /* Pods_StreamHistTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_StreamHistTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -87,6 +88,7 @@
 				A2225B871E2932BA00E74E37 /* Products */,
 				E544740C1D9AF86D7C157B87 /* Pods */,
 				6CCEED72970A85D44728EB5D /* Frameworks */,
+				A2225C1A1E29425300E74E37 /* StreamHist.podspec */,
 			);
 			sourceTree = "<group>";
 		};
