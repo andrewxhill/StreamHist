@@ -170,22 +170,22 @@ public class StreamHist: Object {
     }
   }
   
-  func cdf(_ x: Double) -> Double {
+  public func cdf(_ x: Double) -> Double {
     /*Return the value of the cumulative distribution function at x.*/
     return self.sum(x) / Double(self.total)
   }
   
-  func pdf(_ x: Double) -> Double {
+  public func pdf(_ x: Double) -> Double {
     /*Return the value of the probability density function at x.*/
     return self.density(x) / Double(self.total)
   }
   
-  func gpdf(g: Double, x: Double) -> Double {
+  public func gpdf(g: Double, x: Double) -> Double {
     /*Return a global probability density function at at: with global g.*/
     return self.density(x) * Double(self.total) / g
   }
   
-  func bounds() -> (Double?, Double?) {
+  public func bounds() -> (Double?, Double?) {
     /*Return the upper (max( && lower (min) bounds of the distribution.*/
     if self.count > 0 {
       return (self._min, self._max)
@@ -243,7 +243,7 @@ public class StreamHist: Object {
     return s / Double(self.total)
   }
   
-  func trim(){
+  public func trim(){
     /*Merge adjacent bins to decrease bin count to the maximum value.
      
      This method implements Steps 5-6 from Algorithm 1 (Update) in ref [1].
@@ -288,7 +288,7 @@ public class StreamHist: Object {
     self.total = total
   }
   
-  func sum(_ x: Double) -> Double {
+  public func sum(_ x: Double) -> Double {
     /* Return the estimated number of points in the interval [−∞, b].*/
     var ss = 0.0
     if x >= self._max {
@@ -330,7 +330,7 @@ public class StreamHist: Object {
     return ss
   }
   
-  func density(_ p: Double) -> Double {
+  public func density(_ p: Double) -> Double {
     var dd = 0.0
     if p < self._min || p > self._max {
       dd = 0.0
@@ -359,7 +359,7 @@ public class StreamHist: Object {
     return dd
   }
   
-  func quantiles(quants: Array<Double>) -> Array<Double> {
+  public func quantiles(quants: Array<Double>) -> Array<Double> {
     var result: Array<Double> = []
     for x in quants {
       result.append(self.quantiles(x))
@@ -367,7 +367,7 @@ public class StreamHist: Object {
     return result
   }
   
-  func quantiles(_ q: Double) -> Double {
+  public func quantiles(_ q: Double) -> Double {
     // modified this to be the single quantile variant
     /*
      Return the estimated data value for the given quantile(s).
@@ -404,7 +404,7 @@ public class StreamHist: Object {
     }
   }
   
-  func floor(_ p: Double) -> Bin? {
+  public func floor(_ p: Double) -> Bin? {
     var idx = -1
     if let _ = self.bins.index(where: {$0.value == p}) {
       idx = self.bisect_left(value: p)
@@ -418,7 +418,7 @@ public class StreamHist: Object {
     return nil
   }
   
-  func ceiling(_ p: Double) -> Bin? {
+  public func ceiling(_ p: Double) -> Bin? {
     var idx = self.bisect_right(value: p)
     if let _ = self.bins.index(where: {$0.value == p}) {
       idx = idx - 1
@@ -429,7 +429,7 @@ public class StreamHist: Object {
     return nil
   }
   
-  func lower(_ p: Double ) -> Bin? {
+  public func lower(_ p: Double ) -> Bin? {
     let idx = self.bisect_left(value: p) - 1
     if idx >= 0 {
       return self.bins[idx]
@@ -444,7 +444,7 @@ public class StreamHist: Object {
     return nil
   }
   
-  func compute_breaks(n: Int = 50) -> Array<Double> {
+  public func compute_breaks(n: Int = 50) -> Array<Double> {
     /*Return output like that of numpy.histogram.*/
     var last = 0.0
     var counts: Array<Double> = []
@@ -458,7 +458,7 @@ public class StreamHist: Object {
     return counts
   }
   
-  func merge(_ other: StreamHist, size: Int? = nil) {
+  public func merge(_ other: StreamHist, size: Int? = nil) {
     // Merge another StreamHist object into this one.
     // This method implements Algorithm 2 (Merge) in ref [1].
     
@@ -490,7 +490,7 @@ public class StreamHist: Object {
   
   
   //  func _compute_density(p: Double, bin_i: Bin, bin_i1: Bin) -> Double {
-  func _compute_density(p: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double) -> Double {
+  public func _compute_density(p: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double) -> Double {
     /*Finding the density starting from the sum.
      
      s = p + (1/2 + r - r^2/2)*i + r^2/2*i1
@@ -509,7 +509,7 @@ public class StreamHist: Object {
   }
   
   //  func _compute_quantile(x: Double, bin_i: Bin, bin_i1: Bin, prev_sum: Double) -> Double {
-  func _compute_quantile(x: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double, prev_sum: Double) -> Double {
+  public func _compute_quantile(x: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double, prev_sum: Double) -> Double {
     let d = x - prev_sum
     let a = bin_i1C - bin_iC
     var u = -1.0
@@ -526,7 +526,7 @@ public class StreamHist: Object {
   }
   
   //  func _compute_sum(x: Double, bin_i: Bin, bin_i1: Bin, prev_sum: Double) -> Double {
-  func _compute_sum(x: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double, prev_sum: Double) -> Double {
+  public func _compute_sum(x: Double, bin_iC: Int, bin_iV: Double, bin_i1C: Int, bin_i1V: Double, prev_sum: Double) -> Double {
     let b_diff = x - bin_iV
     let p_diff = bin_i1V - bin_iV
     let bp_ratio = b_diff / p_diff
@@ -539,7 +539,7 @@ public class StreamHist: Object {
     return ss
   }
   
-  func bin_sums(less: Double?) -> Array<Double> {
+  public func bin_sums(less: Double?) -> Array<Double> {
     let max = self.bins.count
     var results: Array<Double> = []
     for i in 0..<max {
@@ -554,7 +554,7 @@ public class StreamHist: Object {
     return results
   }
   
-  func bin_diff(weighted: Bool = false) -> Array<Double> {
+  public func bin_diff(weighted: Bool = false) -> Array<Double> {
     let max = self.bins.count
     var results: Array<Double> = []
     for i in 0..<max {
@@ -568,7 +568,7 @@ public class StreamHist: Object {
   }
   
   
-  func diff(a: Bin, b: Bin, weighted: Bool) -> Double {
+  public func diff(a: Bin, b: Bin, weighted: Bool) -> Double {
     let _E = 2.718281828459045 // should replace with swift builtin
     var diff = b.value - a.value
     if weighted {
