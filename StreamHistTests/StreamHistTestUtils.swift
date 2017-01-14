@@ -1,5 +1,5 @@
 //
-//  Util.swift
+//  StreamHistTestUtils.swift
 //  StreamHist
 //
 //  Created by Andrew Hill on 1/13/17.
