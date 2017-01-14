@@ -4,17 +4,20 @@ PODS:
   - Realm/Headers (2.1.2)
   - RealmSwift (2.1.2):
     - Realm (= 2.1.2)
+  - SwiftLint (0.14.0)
   - SwiftyJSON (3.1.3)
 
 DEPENDENCIES:
   - RealmSwift
+  - SwiftLint
   - SwiftyJSON
 
 SPEC CHECKSUMS:
   Realm: efe855f4d977c8ce5a82d3116d9f1ff155a6550c
   RealmSwift: 17d6ee30b6f9df86364408c2197492e33bfea567
+  SwiftLint: cdc5e05b6e3236f725d191bc3419aa2bba9e34f0
   SwiftyJSON: 38a8ea2006779c0fc4c310cb2ee8195327740faf
 
-PODFILE CHECKSUM: 7dcdf5820f08e9b5e39bc8366f868adab9e1d58a
+PODFILE CHECKSUM: d92eb53934e7ad9689796f350a8aeec5cca96a3a
 
 COCOAPODS: 1.1.1

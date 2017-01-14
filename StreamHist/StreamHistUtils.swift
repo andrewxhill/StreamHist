@@ -14,35 +14,35 @@ func ewma(old: Int, new: Int, alpha: Double) -> Int {
   return Int(Double(new)*(1 - alpha) + Double(old)*alpha)
 }
 
-func _estimate_alpha(_ N: Double) -> Double {
-  return 2.0 / (N + 1)
+func estimateAlpha(_ from: Double) -> Double {
+  return 2.0 / (from + 1)
 }
 
-func _find_z(a: Double, b: Double, c: Double) -> Double? {
-  let candidate_roots = roots(a: a, b: b, c: c)
-  for candidate_root in candidate_roots {
-    if candidate_root >= 0 && candidate_root <= 1{
-      return candidate_root
+func findZ(compA: Double, compB: Double, compC: Double) -> Double? {
+  let candidateRoots = roots(compA: compA, compB: compB, compC: compC)
+  for candidateRoot in candidateRoots {
+    if candidateRoot >= 0 && candidateRoot <= 1 {
+      return candidateRoot
     }
   }
   return nil
 }
 
-func roots(a: Double, b: Double, c: Double) -> Array<Double> {
+func roots(compA: Double, compB: Double, compC: Double) -> [Double] {
   // Super simple quadratic solver.
-  var d = pow(b,2.0) - (4.0 * a * c)
-  if d >= 0 {
-    d = sqrt(d)
-    let x1 = (-b + d)/(2.0*a)
-    let x2 = (-b - d)/(2.0*a)
+  var discriminant = pow(compB, 2.0) - (4.0 * compA * compC)
+  if discriminant >= 0 {
+    discriminant = sqrt(discriminant)
+    let x1 = (-compB + discriminant) / (2.0 * compA)
+    let x2 = (-compB - discriminant) / (2.0 * compA)
     return [x1, x2]
   }
   return []
 }
 
-func linspace(start: Double, stop: Double, num: Int) -> Array<Double> {
+func linspace(start: Double, stop: Double, num: Int) -> [Double] {
   let itr = (stop - start) / Double(num)
-  var result: Array<Double> = []
+  var result: [Double] = []
   var curr = start
   result.append(start)
   while curr < stop {

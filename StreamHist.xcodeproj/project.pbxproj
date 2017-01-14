@@ -156,6 +156,7 @@
 				A2225B831E2932BA00E74E37 /* Headers */,
 				A2225B841E2932BA00E74E37 /* Resources */,
 				960BFF2D063617E7A4638A7C /* [CP] Copy Pods Resources */,
+				C52DDB641E2AAF240087C72F /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -320,6 +321,19 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-StreamHistTests/Pods-StreamHistTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		C52DDB641E2AAF240087C72F /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "${PODS_ROOT}/SwiftLint/swiftlint";
 		};
 /* End PBXShellScriptBuildPhase section */
 

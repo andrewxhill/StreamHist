@@ -20,8 +20,8 @@ open class Bin: Object {
   dynamic public var value: Double = 0
   dynamic public var count: Int = 1
   dynamic public var histId: String = ""
-  
-  convenience public init(value: Double, count: Int, histId: String){
+
+  convenience public init(value: Double, count: Int, histId: String) {
     /*Create a Bin with a given mean && count.
      
      Parameters
@@ -38,7 +38,7 @@ open class Bin: Object {
     self.count = count
     self.histId = histId
   }
-  
+
   public var string: String {
     /*Simple representation of a histogram bin.
      
@@ -49,8 +49,8 @@ open class Bin: Object {
      */
     return"Bin(value=\(self.value),  count=\(self.count))"
   }
-  
-  func merge(_ rhs: Bin){
+
+  func merge(_ rhs: Bin) {
     /*Merge another bin into this one.
      
      Parameters
@@ -69,8 +69,8 @@ open class Bin: Object {
     self.count = count
     self.value = value
   }
-  
-  func merge(value: Double, count: Int){
+
+  func merge(value: Double, count: Int) {
     /*Merge another bin into this one.
      
      Parameters
