@@ -1,5 +1,4 @@
 Pod::Spec.new do |s|
-
   s.platform = :ios
   s.ios.deployment_target = '10.0'
   s.name = "StreamHist"
@@ -13,7 +12,9 @@ Pod::Spec.new do |s|
   s.source = { :git => "git@gitlab.com:weareset/StreamHist.git", :tag => "#{s.version}"}
   
   s.dependency 'RealmSwift'
+  s.dependency 'SwiftLint'
 
   s.requires_arc = true
   s.source_files = "StreamHist/**/*.{swift}"
 end
+

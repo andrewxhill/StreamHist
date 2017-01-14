@@ -13,9 +13,8 @@
 		A2225B971E2932BA00E74E37 /* StreamHist.h in Headers */ = {isa = PBXBuildFile; fileRef = A2225B891E2932BA00E74E37 /* StreamHist.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A2225BA11E2932CD00E74E37 /* StreamHist.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BA01E2932CD00E74E37 /* StreamHist.swift */; };
 		A2225BC71E2934DB00E74E37 /* Bin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BC61E2934DB00E74E37 /* Bin.swift */; };
-		A2225BC91E29354100E74E37 /* util.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BC81E29354100E74E37 /* util.swift */; };
-		A2225BCB1E29356700E74E37 /* Cluster.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BCA1E29356700E74E37 /* Cluster.swift */; };
-		A2225BCD1E2935CA00E74E37 /* util.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BCC1E2935CA00E74E37 /* util.swift */; };
+		A2225BC91E29354100E74E37 /* StreamHistUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BC81E29354100E74E37 /* StreamHistUtils.swift */; };
+		A2225BCD1E2935CA00E74E37 /* StreamHistTestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225BCC1E2935CA00E74E37 /* StreamHistTestUtils.swift */; };
 		F4EB9AC9C07BF57F0A01143D /* Pods_StreamHistTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E22A5FF82D68DC53E2BD8106 /* Pods_StreamHistTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -41,9 +40,8 @@
 		A2225B961E2932BA00E74E37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A2225BA01E2932CD00E74E37 /* StreamHist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StreamHist.swift; sourceTree = "<group>"; };
 		A2225BC61E2934DB00E74E37 /* Bin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Bin.swift; sourceTree = "<group>"; };
-		A2225BC81E29354100E74E37 /* util.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = util.swift; sourceTree = "<group>"; };
-		A2225BCA1E29356700E74E37 /* Cluster.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Cluster.swift; sourceTree = "<group>"; };
-		A2225BCC1E2935CA00E74E37 /* util.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = util.swift; sourceTree = "<group>"; };
+		A2225BC81E29354100E74E37 /* StreamHistUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StreamHistUtils.swift; sourceTree = "<group>"; };
+		A2225BCC1E2935CA00E74E37 /* StreamHistTestUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StreamHistTestUtils.swift; sourceTree = "<group>"; };
 		A2225C1A1E29425300E74E37 /* StreamHist.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = StreamHist.podspec; sourceTree = "<group>"; };
 		AA49F3A7314C0C477EC6F6F4 /* Pods-StreamHist.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StreamHist.debug.xcconfig"; path = "Pods/Target Support Files/Pods-StreamHist/Pods-StreamHist.debug.xcconfig"; sourceTree = "<group>"; };
 		D2101E943D279B77C0002058 /* Pods-StreamHistTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StreamHistTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-StreamHistTests/Pods-StreamHistTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -107,8 +105,7 @@
 				A2225B891E2932BA00E74E37 /* StreamHist.h */,
 				A2225BA01E2932CD00E74E37 /* StreamHist.swift */,
 				A2225BC61E2934DB00E74E37 /* Bin.swift */,
-				A2225BC81E29354100E74E37 /* util.swift */,
-				A2225BCA1E29356700E74E37 /* Cluster.swift */,
+				A2225BC81E29354100E74E37 /* StreamHistUtils.swift */,
 				A2225B8A1E2932BA00E74E37 /* Info.plist */,
 			);
 			path = StreamHist;
@@ -118,7 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				A2225B941E2932BA00E74E37 /* StreamHistTests.swift */,
-				A2225BCC1E2935CA00E74E37 /* util.swift */,
+				A2225BCC1E2935CA00E74E37 /* StreamHistTestUtils.swift */,
 				A2225B961E2932BA00E74E37 /* Info.plist */,
 			);
 			path = StreamHistTests;
@@ -159,6 +156,7 @@
 				A2225B831E2932BA00E74E37 /* Headers */,
 				A2225B841E2932BA00E74E37 /* Resources */,
 				960BFF2D063617E7A4638A7C /* [CP] Copy Pods Resources */,
+				C52DDB641E2AAF240087C72F /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -324,6 +322,19 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-StreamHistTests/Pods-StreamHistTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		C52DDB641E2AAF240087C72F /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "${PODS_ROOT}/SwiftLint/swiftlint";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -331,9 +342,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A2225BC91E29354100E74E37 /* util.swift in Sources */,
+				A2225BC91E29354100E74E37 /* StreamHistUtils.swift in Sources */,
 				A2225BA11E2932CD00E74E37 /* StreamHist.swift in Sources */,
-				A2225BCB1E29356700E74E37 /* Cluster.swift in Sources */,
 				A2225BC71E2934DB00E74E37 /* Bin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -343,7 +353,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A2225B951E2932BA00E74E37 /* StreamHistTests.swift in Sources */,
-				A2225BCD1E2935CA00E74E37 /* util.swift in Sources */,
+				A2225BCD1E2935CA00E74E37 /* StreamHistTestUtils.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

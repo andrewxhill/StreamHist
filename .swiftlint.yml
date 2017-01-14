@@ -1,0 +1,11 @@
+excluded:
+  - Pods
+line_length: 120
+file_length:
+  warning: 800
+  error: 1200
+type_body_length:
+  warning: 400
+  error: 600
+function_parameter_count: 6
+
