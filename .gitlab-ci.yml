@@ -4,7 +4,7 @@ stages:
 build_project:
   stage: build
   script:
-    - xcodebuild clean -workspace StreamHist.xcworkspace -scheme StreamHist | xcpretty
+    - xcodebuild clean -workspace StreamHist.xcworkspace -scheme StreamHist
     - xcodebuild test -workspace StreamHist.xcworkspace -scheme StreamHist -destination 'platform=iOS Simulator,name=iPhone 7,OS=10.2' | tee xcodebuild.log | xcpretty -s
   tags:
     - ios_10-2
