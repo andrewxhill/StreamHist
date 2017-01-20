@@ -1,55 +1,75 @@
-//
-//  Bin.swift
-//  StreamHist
-//
-//  Created by Andrew Hill on 1/13/17.
-//  Copyright © 2017 Set. All rights reserved.
-//
-
 import Foundation
-import RealmSwift
+import RxSwift
+import RxCocoa
 
-open class Bin: Object {
-  /*Histogram bin object.
-   
-   This class implements a simple (value, count) histogram bin pair with
-   several added features such as the ability to merge two bins, comparison
-   methods, && the ability to export && import from dictionaries . The Bin
-   class should be used in conjunction with the StreamHist.
-   */
-  dynamic public var value: Double = 0
-  dynamic public var count: Int = 1
-  dynamic public var histId: String = ""
+
+/// A "bin" of any number along an X axis of any numeric scale
+open class SetBin: Hashable {
   
-  convenience public init(value: Double, count: Int, histId: String){
-    /*Create a Bin with a given mean && count.
+  /// String identifier
+  public var id: String
+  /// The mid-point X value of the bin
+  public var center: Double = 0
+  /// The number of records found in the bin
+  public var count: Int = 1
+  /// A unique id to reference the Bin's parent Histogram
+  public var parentId: String = ""
+  
+  /// For Hashable
+  public var hashValue: Int {
+    return id.hashValue
+  }
+  
+  /**
+   Initializes a new bin.
+   
+   - Parameters:
+   - center: center location
+   - count: number of new occurrences at that Centroid
+   - id: Optional identifier
+   
+   - Returns: A bin.
+   */
+  
+  public init(center: Double, count: Int, parentId: String, id: String? = nil){
+    self.id = id ?? UUID().uuidString
+    self.center = center
+    self.count = count
+    self.parentId = parentId
+  }
+  
+  /**
+   Merge other bin's values into this one
+   
+   - Parameters:
+   - center: center location
+   - count: number of new occurrences at that Centroid
+   
+   - Returns: updates bin
+   */
+  func merge(center: Double, count: Int){
+    /*
      
      Parameters
      ----------
-     value : float
-     The mean of the bin.
-     count : int (default=1)
-     The number of points in this bin. It is assumed that there are
-     `count` points surrounding `value`, of which `count/2` points are
-     to the left && `count/2` points are to the right.
+     rhs : Bin
+     The bin that will be merged into this bin.
      */
-    self.init()
-    self.value = value
-    self.count = count
-    self.histId = histId
+    let newCount = self.count + count // Summed heights
+    var newValue = 0.0
+    if newCount >= 0 {
+      // Weighted average
+      newValue = (self.center * Double(self.count) + center * Double(count)) / Double(newCount)
+    } else {
+      newValue = 0.0
+    }
+    self.count = newCount
+    self.center = newValue
   }
-  
-  public var string: String {
-    /*Simple representation of a histogram bin.
-     
-     Returns
-     -------
-     Bin(value=`value`, count=`count`) where value && count are the bin's
-     stored mean && count.
-     */
-    return"Bin(value=\(self.value),  count=\(self.count))"
-  }
-  
+}
+/*
+
+
   func merge(_ rhs: Bin){
     /*Merge another bin into this one.
      
@@ -62,12 +82,12 @@ open class Bin: Object {
     var value = 0.0
     if count >= 0 {
       // Weighted average
-      value = (self.value * Double(self.count) + rhs.value * Double(rhs.count)) / Double(count)
+      value = (self.center * Double(self.count) + rhs.center * Double(rhs.count)) / Double(count)
     } else {
       value = 0.0
     }
     self.count = count
-    self.value = value
+    self.center = value
   }
   
   func merge(value: Double, count: Int){
@@ -82,46 +102,44 @@ open class Bin: Object {
     var newValue = 0.0
     if newCount >= 0 {
       // Weighted average
-      newValue = (self.value * Double(self.count) + value * Double(count)) / Double(newCount)
+      newValue = (self.center * Double(self.count) + value * Double(count)) / Double(newCount)
     } else {
       newValue = 0.0
     }
     self.count = newCount
-    self.value = newValue
+    self.center = newValue
   }
 }
 
-//extension Collection {
-/// Finds such index N that predicate is true for all elements up to
-/// but not including the index N, and is false for all elements
-/// starting with index N.
-/// Behavior is undefined if there is no such N.
+*/
 
-//}
 
-/*Tests for equality of two bins.*/
-public func == (lhs: Bin, rhs: Bin) -> Bool {
-  return lhs.value == rhs.value }
-public func != (lhs: Bin, rhs: Bin) -> Bool {
-  return !(lhs.value == rhs.value)
+// MARK: Hashable
+public func == (lhs: SetBin, rhs: SetBin) -> Bool {
+  return lhs.center == rhs.center }
+public func != (lhs: SetBin, rhs: SetBin) -> Bool {
+  return !(lhs.center == rhs.center)
 }
+
+/*
+// MARK: Comparable
 public func < (lhs: Bin, rhs: Bin) -> Bool {
-  return !(lhs.value < rhs.value)
+  return !(lhs.center < rhs.center)
 }
 public func > (lhs: Bin, rhs: Bin) -> Bool {
-  return !(lhs.value > rhs.value)
+  return !(lhs.center > rhs.center)
 }
-public func + (lhs: Bin, rhs: Bin) -> Bin {
+*/
+// MARK: Addable
+public func + (lhs: SetBin, rhs: SetBin) -> SetBin {
   let count = lhs.count + rhs.count // Summed heights
-  var value = 0.0
+  var center = 0.0
   if count >= 0 {
     // Weighted average
-    value = (lhs.value * Double(lhs.count) + rhs.value * Double(rhs.count)) / Double(count)
+    center = (lhs.center * Double(lhs.count) + rhs.center * Double(rhs.count)) / Double(count)
   } else {
-    value = 0.0
+    center = 0.0
   }
-  //  lhs.count = count
-  //  lhs.value = value
-  //  return lhs
-  return Bin(value: value, count: count, histId: "")
+  return SetBin(center: center, count: count, parentId: "")
 }
+ 

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "048ECD8FE1BB202B24FB8B23E02CA635"
+               BlueprintIdentifier = "6A52C17376D426D51885697E97C9323D"
                BuildableName = "Pods_StreamHist.framework"
                BlueprintName = "Pods-StreamHist"
                ReferencedContainer = "container:Pods.xcodeproj">
@@ -45,7 +45,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "048ECD8FE1BB202B24FB8B23E02CA635"
+            BlueprintIdentifier = "6A52C17376D426D51885697E97C9323D"
             BuildableName = "Pods_StreamHist.framework"
             BlueprintName = "Pods-StreamHist"
             ReferencedContainer = "container:Pods.xcodeproj">

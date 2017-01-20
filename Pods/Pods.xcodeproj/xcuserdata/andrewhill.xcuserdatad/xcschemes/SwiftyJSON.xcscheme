@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = 'primary'
-               BlueprintIdentifier = '9456B8C8FC64A2ECEE380C6673D9B6F4'
+               BlueprintIdentifier = '24395AD6DB2308B0C0E7FD3BF59DBDF0'
                BlueprintName = 'SwiftyJSON'
                ReferencedContainer = 'container:Pods.xcodeproj'
                BuildableName = 'SwiftyJSON.framework'>
