@@ -8,4 +8,6 @@ type_body_length:
   warning: 400
   error: 600
 function_parameter_count: 6
-
+variable_name:
+  max_length: 40
+  min_length: 1

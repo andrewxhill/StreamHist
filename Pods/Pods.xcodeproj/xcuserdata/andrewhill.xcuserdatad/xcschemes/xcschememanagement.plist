@@ -14,12 +14,22 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Realm.xcscheme</key>
+		<key>RxBlocking.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>RealmSwift.xcscheme</key>
+		<key>RxCocoa.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>RxSwift.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>RxTest.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -32,27 +42,37 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>048ECD8FE1BB202B24FB8B23E02CA635</key>
+		<key>24395AD6DB2308B0C0E7FD3BF59DBDF0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1DBAF530B9A51E691BBE2344C96793B6</key>
+		<key>30E9410AF2028D5753AC3F0BCAEE217F</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1E84372C93AC567B2E1D4D9CD84EB44C</key>
+		<key>33A868F14A4D73814348283FD61CF263</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6C7A622AA866E529F7CECE769D6A2943</key>
+		<key>6A52C17376D426D51885697E97C9323D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>9456B8C8FC64A2ECEE380C6673D9B6F4</key>
+		<key>A19D0D6513E55E7AD7C654C860ACA65F</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C7F539DB37C8461B83B13B354687365C</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>F07F570398ABAAFD65519FE42A4D6D54</key>
 		<dict>
 			<key>primary</key>
 			<true/>
