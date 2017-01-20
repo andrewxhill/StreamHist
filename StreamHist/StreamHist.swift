@@ -59,7 +59,7 @@ public class StreamHist {
   /// creates the minimum known extent
   public var _max: Double = DBL_MIN
   /// count of the total added records
-  private var total: Int = 0
+  public var total: Int = 0
   
   public var freeze: Int = -1
   public var weighted: Bool = false
@@ -122,6 +122,27 @@ public class StreamHist {
     self.insert(x: x, count: count)
   }
   
+  
+  /**
+   Inserts a new Bin at the proper index location
+   
+   - Parameters:
+   - new: the Bin to insert
+   
+   - Returns: properly sorted array
+   */
+  public func sortedInsert (_ new: SetBin){
+    if self.bins.count < 1 {
+      self.bins.append(new)
+    } else {
+      var y = 0
+      while y < self.bins.count && self.bins[y].center < new.center {
+        y += 1
+      }
+      self.bins.insert(new, at: y)
+    }
+  }
+  
   /**
    Inserts count records at x
    
@@ -182,50 +203,23 @@ public class StreamHist {
     publish.onNext(update.distinct())
   }
   
-  /// this funciton allows our # bins to grow as we receive more data
-  /// so histograms remain informative even with relatively no data, e.g. init maxbins
-  /// but as we get more data, the bin count goes up
-  private func growKmax() {
-    let newBins = Int((self._max - self._min) / Double(self.averageWidth))
-    if self.kmax < newBins {
-      self.kmax = newBins
+  public func trim() {
+    let update = SetBinsUpdate()
+    while self.bins.count > self.kmax {
+      let diffs = bin_diff(weighted: self.weighted)
+      let min_d = diffs.min()
+      let idx = diffs.index(where: {$0 == min_d})
+      let center = self.bins[idx!].center
+      let count = self.bins[idx!].count
+      update.removed.insert(self.bins[idx!])
+      self.bins.remove(at: idx!)
+      self.bins[idx!].merge(center: center, count: count)
+      update.changed.insert(self.bins[idx!])
+      self.resort(at: idx!)
+      self.growKmax() // ensure we don't drop useful data
     }
+    publish.onNext(update.distinct())
   }
-  
-  /// Update the internally-stored total number of points.
-  private func update_total(_ count: Int = 1){
-    self.total += count
-  }
-  
-  /// Recalculate the total from scratch
-  private func update_total() {
-    var total = 0
-    for b in self.bins {
-      total += b.count
-    }
-    self.total = total
-  }
-  
-  /**
-   Inserts a new Bin at the proper index location
-   
-   - Parameters:
-   - new: the Bin to insert
-   
-   - Returns: properly sorted array
-   */
-  private func sortedInsert (_ new: SetBin){
-    if self.bins.count < 1 {
-      self.bins.append(new)
-    } else {
-      var y = 0
-      while y < self.bins.count && self.bins[y].center < new.center {
-        y += 1
-      }
-      self.bins.insert(new, at: y)
-    }
-  }
-  
   
   /**
    Sorts the array of bins by center
@@ -338,6 +332,34 @@ public class StreamHist {
     return s / Double(self.total)
   }
   
+  public func density(_ x: Double) -> Double {
+    var dd = 0.0
+    if x < self._min || x > self._max {
+      dd = 0.0
+    } else if x == self._min && x == self._max {
+      dd = DBL_MAX
+    } else if let _ = self.bins.index(where: {$0.center == x}) {
+      let high = x.nextUp
+      let low = x.nextDown
+      dd = (self.density(low) + self.density(high)) / 2.0
+    } else {
+      var bin_iC = 0
+      var bin_iV = self._min
+      if let bin_i = self.lower(x) {
+        bin_iC = bin_i.count
+        bin_iV = bin_i.center
+      }
+      var bin_i1C = 0
+      var bin_i1V = self._max
+      if let bin_i1 = self.higher(x) {
+        bin_i1C = bin_i1.count
+        bin_i1V = bin_i1.center
+      }
+      
+      dd = _compute_density(p: x, bin_iC: bin_iC, bin_iV: bin_iV, bin_i1C: bin_i1C, bin_i1V: bin_i1V)
+    }
+    return dd
+  }
   
   /// Return the estimated number of points in the interval [−∞, b].
   public func sum(_ x: Double) -> Double {
@@ -482,36 +504,30 @@ public class StreamHist {
   
   // MARK: Private
   
-  
-  private func density(_ p: Double) -> Double {
-    var dd = 0.0
-    if p < self._min || p > self._max {
-      dd = 0.0
-    } else if p == self._min && p == self._max {
-      dd = DBL_MAX
-    } else if let _ = self.bins.index(where: {$0.center == p}) {
-      let high = p.nextUp
-      let low = p.nextDown
-      dd = (self.density(low) + self.density(high)) / 2.0
-    } else {
-      var bin_iC = 0
-      var bin_iV = self._min
-      if let bin_i = self.lower(p) {
-        bin_iC = bin_i.count
-        bin_iV = bin_i.center
-      }
-      var bin_i1C = 0
-      var bin_i1V = self._max
-      if let bin_i1 = self.higher(p) {
-        bin_i1C = bin_i1.count
-        bin_i1V = bin_i1.center
-      }
-      
-      dd = _compute_density(p: p, bin_iC: bin_iC, bin_iV: bin_iV, bin_i1C: bin_i1C, bin_i1V: bin_i1V)
+  /// this funciton allows our # bins to grow as we receive more data
+  /// so histograms remain informative even with relatively no data, e.g. init maxbins
+  /// but as we get more data, the bin count goes up
+  private func growKmax() {
+    let newBins = Int((self._max - self._min) / Double(self.averageWidth))
+    if self.kmax < newBins {
+      self.kmax = newBins
     }
-    return dd
   }
   
+  /// Update the internally-stored total number of points.
+  private func update_total(_ count: Int = 1){
+    self.total += count
+  }
+  
+  /// Recalculate the total from scratch
+  private func update_total() {
+    var total = 0
+    for b in self.bins {
+      total += b.count
+    }
+    self.total = total
+  }
+
   private func floor(_ p: Double) -> SetBin? {
     var idx = -1
     if let _ = self.bins.index(where: {$0.center == p}) {

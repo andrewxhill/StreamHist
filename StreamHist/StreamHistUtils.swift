@@ -51,3 +51,34 @@ func linspace(start: Double, stop: Double, num: Int) -> Array<Double> {
   }
   return result
 }
+
+
+public func mergeHistograms(primary: StreamHist, other: StreamHist, kmax: Int? = nil) -> StreamHist {
+  if other.total == 0 {   // Probably using sum here...
+    return primary
+  }
+  for b in other.bins {
+    b.parentId = primary.id
+    primary.sortedInsert(b)
+  }
+  primary.total += other.total
+  
+  if kmax != nil {
+    primary.kmax = kmax!
+  } else if other.kmax > primary.kmax {
+    primary.kmax = other.kmax
+  }
+  
+  if primary._min == DBL_MAX && other._min != DBL_MAX {
+    primary._min = other._min
+  } else if other._min != DBL_MAX {
+    primary._min = Double(min(primary._min, other._min))
+  }
+  if primary._max == DBL_MIN && other._max != DBL_MIN {
+    primary._max = other._max
+  } else if other._max != DBL_MIN {
+    primary._max = Double(max(primary._max, other._max))
+  }
+  primary.trim()
+  return primary
+}
